@@ -1,4 +1,4 @@
-# IMDB Sentiment Classifier (SkillMe ML Internship — Week 1)
+# IMDB Sentiment Classifier (SkillMe ML Internship - Week 1)
 
 A beginner-friendly sentiment analysis model built with Python and `scikit-learn` on the **IMDB Dataset of 50K Movie Reviews**.
 
@@ -15,7 +15,7 @@ A beginner-friendly sentiment analysis model built with Python and `scikit-learn
 
 ## Results
 - **Test Accuracy:** **87.58%** (exceeds the 85% benchmark)
-- **Observation:** Misclassified `"The acting was decent, not bad at all."` as Negative because bag-of-words ignores word order and negation — something to improve in Week 2 with n-grams and TF-IDF.
+- **Observation:** Misclassified `"The acting was decent, not bad at all."` as Negative because bag-of-words ignores word order and negation - something to improve in Week 2 with n-grams and TF-IDF.
 
 ## Notebook
 - `Week1_Sentiment_Classifier.ipynb` (includes an "Open in Colab" badge)
