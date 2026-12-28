@@ -2,7 +2,7 @@
 
 An end-to-end NLP sentiment analysis project and live Streamlit web app built on the **IMDB Dataset of 50K Movie Reviews**.
 
-**Live App:** https://imdb-sentiment-classifier-3b4c7ukt64hmzane2wlncg.streamlit.app/
+**Live App:** https://neuronlp-apoorvi.streamlit.app/
 
 ## Dataset
 - **Source:** [IMDB Dataset of 50K Movie Reviews (Kaggle)](https://www.kaggle.com/datasets/lakshmi25npathi/imdb-dataset-of-50k-movie-reviews)
@@ -47,5 +47,3 @@ streamlit run app.py
 This project was built during the remote [machine learning internship](https://www.skill-me-intern.in/internships/machine-learning?utm_source=github&utm_medium=readme&utm_campaign=project_readme) at [SkillMe](https://www.skill-me-intern.in/?utm_source=github&utm_medium=readme). Each weekly milestone was reviewed and approved by the SkillMe team.
 
 [![SkillMe machine learning internship](https://img.shields.io/static/v1?label=SkillMe&message=machine%20learning%20internship&color=4f46e5)](https://www.skill-me-intern.in/portfolio.html?student_id=4735)
-
-Verified Proof of Work: https://www.skill-me-intern.in/portfolio.html?student_id=4735
