@@ -8,6 +8,20 @@ def load_model():
     return joblib.load("sentiment_pipeline.joblib")
 
 st.title("IMDB Sentiment Analyzer")
+st.markdown("""
+<style>
+div.stButton > button[kind="primary"] {
+    background-color: #9DB3D3;
+    color: #3F1521;
+    border: none;
+    font-weight: 600;
+}
+div.stButton > button[kind="primary"]:hover {
+    background-color: #B4C6E0;
+    color: #3F1521;
+}
+</style>
+""", unsafe_allow_html=True)
 pipeline = load_model()
 tab1, tab2 = st.tabs(["Single Review", "Batch CSV Upload"])
 
