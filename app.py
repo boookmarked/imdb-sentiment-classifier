@@ -316,6 +316,10 @@ with tab1:
         unsafe_allow_html=True,
     )
 
+    def load_example():
+        st.session_state.review_input = TRICKY_REVIEWS[st.session_state.tricky_idx % len(TRICKY_REVIEWS)]
+        st.session_state.tricky_idx += 1
+
     review = st.text_area(
         "Enter a review to analyze:",
         key="review_input",
@@ -327,9 +331,7 @@ with tab1:
     with btn_a:
         analyze_clicked = st.button("Analyze", type="primary", use_container_width=True)
     with btn_b:
-        if st.button("Try an example", use_container_width=True):
-            st.session_state.review_input = TRICKY_REVIEWS[st.session_state.tricky_idx % len(TRICKY_REVIEWS)]
-            st.session_state.tricky_idx += 1
+        st.button("Try an example", on_click=load_example, use_container_width=True)
 
     if analyze_clicked:
         cleaned = review.strip()
