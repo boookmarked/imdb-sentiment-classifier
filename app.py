@@ -12,17 +12,17 @@ st.set_page_config(
     layout="centered",
 )
 
-# Vintage Wine (#3F1521) & Powder Blue (#9DB3D3) - zero white anywhere
-WINE = "#3F1521"
-WINE_CARD = "#52202E"
-WINE_BORDER = "#6B3042"
-BLUE = "#9DB3D3"
-BLUE_HOVER = "#B4C6E0"
-POS_BG = "rgba(157, 179, 211, 0.22)"
-POS_BORDER = "#9DB3D3"
-NEG_BG = "rgba(217, 119, 134, 0.24)"
-NEG_BORDER = "#E08B9A"
-NEG_TEXT = "#F0BAC3"
+# Midnight Slate (#0F172A) & Teal (#14B8A6)
+WINE = "#0F172A"
+WINE_CARD = "#1E293B"
+WINE_BORDER = "#334155"
+BLUE = "#14B8A6"
+BLUE_HOVER = "#2DD4BF"
+POS_BG = "rgba(20, 184, 166, 0.20)"
+POS_BORDER = "#14B8A6"
+NEG_BG = "rgba(244, 63, 94, 0.20)"
+NEG_BORDER = "#F43F5E"
+NEG_TEXT = "#FDA4AF"
 
 st.markdown(f"""
 <style>
@@ -30,7 +30,7 @@ st.markdown(f"""
 
 .stApp {{
     background-color: {WINE};
-    color: {BLUE};
+    color: #F1F5F9;
     font-family: 'Inter', sans-serif;
 }}
 .block-container {{
@@ -49,7 +49,7 @@ st.markdown(f"""
 }}
 .hero-subtitle {{
     font-size: 1.02rem;
-    color: {BLUE};
+    color: #E2E8F0;
     opacity: 0.85;
     margin: 0 0 1.4rem 0;
     line-height: 1.5;
@@ -77,8 +77,8 @@ st.markdown(f"""
     font-size: 0.76rem;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: {BLUE};
-    opacity: 0.75;
+    color: #94A3B8;
+    opacity: 0.9;
     margin-top: 0.15rem;
 }}
 .helper-note {{
@@ -116,7 +116,7 @@ st.markdown(f"""
     width: 100%;
     border-radius: 999px;
     overflow: hidden;
-    background-color: #2C0D16;
+    background-color: #0B1220;
     border: 1px solid {WINE_BORDER};
 }}
 .meter-neg {{
@@ -135,7 +135,7 @@ st.markdown(f"""
     opacity: 0.85;
 }}
 .highlight-box {{
-    background-color: #2C0D16;
+    background-color: #0B1220;
     border: 1px solid {WINE_BORDER};
     border-radius: 10px;
     padding: 0.95rem 1.1rem;
