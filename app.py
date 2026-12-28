@@ -213,6 +213,13 @@ a {{
 @st.cache_resource
 def load_model():
     return joblib.load("sentiment_pipeline.joblib")
+@st.cache_resource
+def load_transformer():
+    from transformers import pipeline as hf_pipeline
+    return hf_pipeline(
+        "sentiment-analysis",
+        model="distilbert-base-uncased-finetuned-sst-2-english",
+    )
 
 def get_verdict(pos_prob):
     if pos_prob >= 0.78:
@@ -298,7 +305,7 @@ if "tricky_idx" not in st.session_state:
 if "review_input" not in st.session_state:
     st.session_state.review_input = ""
 
-tab1, tab2 = st.tabs(["Single Review", "Batch CSV Upload"])
+tab1, tab2, tab3 = st.tabs(["Single Review", "Batch CSV Upload", "Compare Models"])
 
 # --- Tab 1: Single Review ---
 with tab1:
@@ -471,6 +478,55 @@ with tab2:
                 file_name="sentiment_results.csv",
                 mime="text/csv",
             )
+# --- Tab 3: Compare Models ---
+with tab3:
+    st.markdown(
+        '<div class="helper-note">'
+        'Compare your Week 2 classical model (<b>TF-IDF + LogReg</b>) side-by-side against '
+        'a pre-trained Hugging Face transformer (<b>DistilBERT</b>). '
+        'Long reviews are safely truncated at 512 tokens.'
+        '</div>',
+        unsafe_allow_html=True,
+    )
+
+    cmp_text = st.text_area(
+        "Enter a review to compare both models:",
+        height=130,
+        key="cmp_input",
+        placeholder="Try: The acting was decent, not bad at all.",
+    )
+
+    if st.button("Compare Models", type="primary"):
+        cleaned_cmp = cmp_text.strip()
+        if len(cleaned_cmp.split()) < 3:
+            st.warning("Please enter at least 3 words to compare both models.")
+        else:
+            c1, c2 = st.columns(2)
+
+            with c1:
+                probs = pipeline.predict_proba([cleaned_cmp])[0]
+                pos_pct = float(probs[1]) * 100
+                neg_pct = float(probs[0]) * 100
+                verdict = "Positive" if pos_pct >= 50 else "Negative"
+                st.markdown("#### TF-IDF + LogReg")
+                st.caption("Week 2 | 91.33% acc | 0.45 ms/review")
+                if verdict == "Positive":
+                    st.success(f"{verdict} ({pos_pct:.1f}%)")
+                else:
+                    st.error(f"{verdict} ({neg_pct:.1f}%)")
+
+            with c2:
+                st.markdown("#### DistilBERT")
+                st.caption("Hugging Face SST-2 | 85.67% acc | 863.8 ms/review")
+                with st.spinner("Running DistilBERT..."):
+                    hf_model = load_transformer()
+                    hf_res = hf_model(cleaned_cmp, truncation=True, max_length=512)[0]
+                label = "Positive" if hf_res["label"] == "POSITIVE" else "Negative"
+                score = hf_res["score"] * 100
+                if label == "Positive":
+                    st.success(f"{label} ({score:.1f}%)")
+                else:
+                    st.error(f"{label} ({score:.1f}%)")            
 
 with st.expander("About this model"):
     st.markdown(
