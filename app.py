@@ -285,10 +285,10 @@ except FileNotFoundError:
     st.stop()
 
 TRICKY_REVIEWS = [
-    "The acting was decent, not bad at all.",
-    "The visuals were breathtaking, but the story was painfully dull and predictable.",
-    "Oh brilliant, another two hours of watching paint dry. Truly unforgettable.",
     "An absolute masterpiece! Deeply moving performances and a great soundtrack.",
+    "A sharp, heartfelt film with memorable characters and brilliant direction.",
+    "The visuals were breathtaking, but the story was painfully dull and predictable.",
+    "The acting was decent, not bad at all.",
 ]
 
 if "history" not in st.session_state:
@@ -304,17 +304,10 @@ tab1, tab2 = st.tabs(["Single Review", "Batch CSV Upload"])
 with tab1:
     st.markdown(
         '<div class="helper-note">'
-        'Write at least 3 words for a meaningful prediction, or click <b>Try to break it</b> '
-        'to test negation, mixed opinions, and sarcasm.'
+        'Write at least 3 words to get a prediction, or click <b>Try an example</b> below the box.'
         '</div>',
         unsafe_allow_html=True,
     )
-
-    col_a, col_b = st.columns([3, 1])
-    with col_b:
-        if st.button("Try to break it", use_container_width=True):
-            st.session_state.review_input = TRICKY_REVIEWS[st.session_state.tricky_idx % len(TRICKY_REVIEWS)]
-            st.session_state.tricky_idx += 1
 
     review = st.text_area(
         "Enter a review to analyze:",
@@ -323,7 +316,15 @@ with tab1:
         placeholder="Example: A sharp, heartfelt film with memorable performances and great pacing.",
     )
 
-    if st.button("Analyze", type="primary"):
+    btn_a, btn_b, _ = st.columns([1.2, 1.4, 2.4])
+    with btn_a:
+        analyze_clicked = st.button("Analyze", type="primary", use_container_width=True)
+    with btn_b:
+        if st.button("Try an example", use_container_width=True):
+            st.session_state.review_input = TRICKY_REVIEWS[st.session_state.tricky_idx % len(TRICKY_REVIEWS)]
+            st.session_state.tricky_idx += 1
+
+    if analyze_clicked:
         cleaned = review.strip()
         if len(cleaned.split()) < 3:
             st.warning("Please enter at least 3 words so the model has enough context.")
@@ -355,7 +356,7 @@ with tab1:
                 f'<div class="highlight-box">{highlight_review(cleaned, pipeline)}</div>',
                 unsafe_allow_html=True,
             )
-            st.caption("Highlighted words show strong learned weights: powder blue leans Positive, soft rose leans Negative.")
+            st.caption("Highlighted words show strong learned weights: teal leans Positive, soft rose leans Negative.")
 
             st.session_state.history.insert(0, {
                 "text": cleaned,
